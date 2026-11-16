@@ -14,16 +14,23 @@ let history = [];
 
 function loadImage(event) {
     const file = event.target.files[0];
+    if (!file) {
+        return;
+    }
+
     const reader = new FileReader();
     reader.onload = function(e) {
         img.src = e.target.result;
         img.onload = function() {
             canvas.width = img.width;
             canvas.height = img.height;
-            saveState();
+            textBlocks = [];
+            activeTextIndex = null;
+            history = [];
             draw();
-        }
-    }
+            saveState();
+        };
+    };
     reader.readAsDataURL(file);
 }
 
