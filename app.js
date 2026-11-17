@@ -78,7 +78,6 @@ document.getElementById('brightness').addEventListener('input', applyAdjustments
 document.getElementById('contrast').addEventListener('input', applyAdjustments);
 
 function applyAdjustments() {
-    ctx.drawImage(img, 0, 0);
     const brightness = parseInt(document.getElementById('brightness').value);
     const contrast = parseInt(document.getElementById('contrast').value);
 
@@ -123,9 +122,7 @@ function stopDragging() {
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0);
-    applyAdjustments(); // Reapply adjustments if any
-    drawTextBlocks();
+    applyAdjustments();
 }
 
 function drawTextBlocks() {
