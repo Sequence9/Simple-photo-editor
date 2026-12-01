@@ -6,6 +6,7 @@ document.getElementById('undo').addEventListener('click', undo);
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 let img = new Image();
+let imageLoadId = 0;
 
 let textBlocks = [];
 let activeTextIndex = null;
@@ -18,10 +19,20 @@ function loadImage(event) {
         return;
     }
 
+    const loadId = ++imageLoadId;
     const reader = new FileReader();
     reader.onload = function(e) {
-        img.src = e.target.result;
-        img.onload = function() {
+        if (loadId !== imageLoadId) {
+            return;
+        }
+
+        const nextImage = new Image();
+        nextImage.onload = function() {
+            if (loadId !== imageLoadId) {
+                return;
+            }
+
+            img = nextImage;
             canvas.width = img.width;
             canvas.height = img.height;
             textBlocks = [];
@@ -30,6 +41,7 @@ function loadImage(event) {
             draw();
             saveState();
         };
+        nextImage.src = e.target.result;
     };
     reader.readAsDataURL(file);
 }
